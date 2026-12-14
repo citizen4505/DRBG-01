@@ -1,0 +1,36 @@
+# ===== Firmware (C / STM32) =====
+# Výstupy překladu – vzniknou znovu při každém sestavení, do Gitu nepatří
+build/
+Debug/
+Release/
+*.o
+*.d
+*.elf
+*.bin
+*.hex
+*.map
+*.lst
+*.su
+
+# Nastavení editorů a IDE (osobní, liší se podle počítače)
+.vscode/
+.idea/
+.settings/
+*.launch
+
+# ===== KiCad =====
+# Zálohy, zámky a dočasné soubory, které KiCad vytváří sám
+*-backups/
+*.bak
+*.kicad_sch-bak
+*.kicad_pcb-bak
+_autosave-*
+~*.lck
+*.lck
+fp-info-cache
+*.kicad_prl
+
+# ===== Systém =====
+.DS_Store
+Thumbs.db
+desktop.ini
