@@ -147,7 +147,7 @@
     (pin "1" (uuid bd4bfe42-8bc2-4d3e-a99a-88a186dc0ff6)) (pin "2" (uuid 7e212687-6f69-4494-9e58-c9049fd4a092))
     (instances (project "DRBG-01-tlacitka" (path "/d005abf9-7726-40ce-b36f-13cea26bc1ed" (reference "SW1") (unit 1))))
   )
-  (global_label "PB0" (shape input) (at 86.36 76.2 180) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid 130fb2bb-d693-4332-bc5e-cb839fd3ffd3)
+  (global_label "PB5" (shape input) (at 86.36 76.2 180) (fields_autoplaced) (effects (font (size 1.27 1.27)) (justify right)) (uuid 130fb2bb-d693-4332-bc5e-cb839fd3ffd3)
     (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 86.36 76.2 0) (effects (font (size 1.27 1.27)) hide)))
   (wire (pts (xy 86.36 76.2) (xy 96.52 76.2)) (stroke (width 0) (type default)) (uuid 2518f686-31d9-4337-afae-4b566bb728e8))
   (wire (pts (xy 106.68 76.2) (xy 116.84 76.2)) (stroke (width 0) (type default)) (uuid 996cccb9-323c-464a-b7da-b57c941812bd))

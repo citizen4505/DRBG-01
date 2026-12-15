@@ -2,13 +2,13 @@
 
 ## Zapojení
 ```
-Tl.1 MENU: PB0 ── tlačítko ── GND   (interní pull-up)
+Tl.1 MENU: PB5 ── tlačítko ── GND   (interní pull-up)
 Tl.2 SET:  PA7 ── tlačítko ── GND   (interní pull-up)
 ```
 
 ## Přiřazení pinů
 - **Tl.2 SET na PA7** (PB6 = repro, viz `DRBG-01 Reproduktor.md`; PB7 = ~CHRG nabíječe, viz `DRBG-01 Napajeni.md`).
-- **Tl.1 MENU na PB0** (uvolněno po přesunu repro na PB6).
+- **Tl.1 MENU na PB5**. Původně PB0, ale použitá deska Blue Pill ho nemá vyvedený (změna 14. 12. 2026). PB5 je obyčejný GPIO bez vazby na JTAG (na rozdíl od PB3/PB4/PA15).
 
 ## Uživatelské rozhraní – 2 tlačítka + menu
 ### Provozní režim
@@ -45,5 +45,5 @@ Schéma KiCad: `hardware/kicad-tlacitka/` (`DRBG-01-tlacitka.kicad_sch` + PDF).
 
 | Součástka | Ks | Pozn. |
 |---|---|---|
-| SW1 MENU (PB0) | 1 | mikrospínač 6×6 mm THT |
+| SW1 MENU (PB5) | 1 | mikrospínač 6×6 mm THT |
 | SW2 SET (PA7) | 1 | mikrospínač 6×6 mm THT |
