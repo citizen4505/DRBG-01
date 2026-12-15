@@ -1,7 +1,7 @@
 # Napájení
 
 Schéma KiCad: `hardware/kicad-napajeni/` (`DRBG-01-napajeni.kicad_sch` + PDF).
-Obvod je **na hlavní desce** (maska DPS až s hlavní deskou). Vychází z blokového schématu v0.1. Zatím bez kódu.
+Obvod je **na hlavní desce** (maska DPS až s hlavní deskou). Vychází z blokového schématu v0.1, aktuální stav je v `DRBG-01 blokové schéma v0.2.pdf`. Zatím bez kódu.
 Hodnoty bez ověření (datasheet, měření) jsou **orientační**.
 
 ## Princip (energie teče zleva doprava)
@@ -31,7 +31,7 @@ Hodnoty bez ověření (datasheet, měření) jsou **orientační**.
 
 Při 5 V na svorkách měnič nesnižuje, jen propustí ~4,3–4,6 V (orientačně). TP4056 i tak nabíjí (min. 4,0 V), jen pomaleji. Na plnou rychlost je lepší adaptér 9–12 V. (Odpověď na otázku 2 z blokového schématu.)
 
-### B) Nabíječ TP4056 (datasheet v `datasheets/`)
+### B) Nabíječ TP4056 (podle datasheetu TP4056, ke stažení u výrobce)
 | Součástka | Hodnota | Proč |
 |---|---|---|
 | R1 (PROG) | 2k | nabíjecí proud **580 mA** (tabulka v datasheetu). 18650 (orientačně 2500 mAh) nabije za ~5 h. TP4056 se méně hřeje než při 1 A |

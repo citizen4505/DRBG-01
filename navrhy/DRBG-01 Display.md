@@ -4,7 +4,7 @@ Sloučeno z `DRBG-01 Displej-7seg.md` a `DRBG-01 Multiplex displeje.md` (11. 12.
 Schémata KiCad a maska DPS: `hardware/kicad-displej/` (`DRBG-01-deska-displeje.*` = deska displeje, `DRBG-01-displej.*` = obvody na hlavní desce, `DRBG-01 Deska displeje - maska 1-1.pdf` = maska k leptání).
 Zatím bez kódu, jen princip. Neověřené hodnoty jsou označené jako **orientační**.
 
-## 1. Displej (podle datasheetu Foryard FYQ-5641A/BX-XX, v projektu)
+## 1. Displej (podle datasheetu Foryard FYQ-5641A/BX-XX, ke stažení u výrobce)
 - 0,56", 4 číslice, **společná anoda** (B), Ultra Hi Red AlGaInP 640 nm, 30–60 mcd @ 20 mA.
 - Vf typ. **1,9 V**, max. 2,5 V (@ 20 mA). Max. trvalý proud segmentu **30 mA**, pulzní 150 mA (střída 1/10, 1 kHz).
 
@@ -113,7 +113,7 @@ Kdyby se segmenty přepsaly dřív, než zhasne stará číslice, na sousední p
 - Báze BC327: (3,3 − 0,8) / 560 ≈ **4,5 mA** z PAx (vynucené zesílení ~18).
 - MCU: max. 25 mA na pin, součet všech pinů 150 mA → 8 × 10 mA = 80 mA OK.
 - **Odběr displeje** (průměr, všechny segmenty „8.8.8.8.“): JAS3 ~**20 mA**, JAS2 ~8 mA, JAS1 ~2 mA. Běžná čísla méně.
-- MCP1700 (250 mA) stačí.
+- 3,3 V dodává stabilizátor na Blue Pill (viz `DRBG-01 Napajeni.md`), samostatný MCP1700 se nepoužije.
 
 **Vyřešený rozpor:** dříve uváděný odběr ~50 mA (a z něj výdrž 18650 2500 mAh ~30 h při plném jasu, ~50 h při jasu 4/10) byl hrubý odhad s rezervou. Výpočet ze střídy 1/4 dává nejvýš ~20 mA. Platí ~20 mA, ale je třeba ho **ověřit měřením**. Výdrž baterie přepočítat až po změření odběru celého přístroje.
 
