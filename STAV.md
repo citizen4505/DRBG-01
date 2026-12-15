@@ -6,6 +6,7 @@
 ## Rozpracováno
 - Budič repro 100 Ω: návrh a schéma hotové (`navrhy/DRBG-01 Reproduktor.md`, `hardware/kicad-reproduktor/`), čeká na ověření na nepájivém poli.
 - Napájení: návrh a schéma hotové (`navrhy/DRBG-01 Napajeni.md`, `hardware/kicad-napajeni/`), čeká na ověření na nepájivém poli.
+- Tvarovač pulzů z STS-5: návrh a schéma hotové (`navrhy/DRBG-01 Tvarovac.md`, `hardware/kicad-tvarovac/`), čeká na ověření na nepájivém poli (bez trubice, VN zdroj zatím nenavržen).
 ## Rozhodnutí
 - Deska displeje: displej uprostřed, jen jeden konektor J1 1×12 dole, 4× M3 v rozích.
 - Na desce displeje nejsou odpory: 8× 100 Ω, BC327 a kondenzátory jsou na hlavní desce.
@@ -15,7 +16,7 @@
 - Tlačítka přímo na hlavní desce, spínají na GND, interní pull-up, žádné další součástky.
 - Napájení: vstup 5–20 V přes modul MP1584 (5 V), TP4056 580 mA, ochrana DW01A + FS8205A, sdílení zátěže přes AO3401A, posuvný vypínač na V_SYS, 3,3 V ze stabilizátoru Blue Pill. PA1 = napětí článku, PB7 = CHRG.
 ## Známé chyby
-- [co nefunguje]
+- zatím žádné
 ## Další krok
 - Osazení projektu na nepájivé pole
 ## Nápady

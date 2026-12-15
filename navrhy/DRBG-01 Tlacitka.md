@@ -7,8 +7,8 @@ Tl.2 SET:  PA7 ── tlačítko ── GND   (interní pull-up)
 ```
 
 ## Přiřazení pinů
-- **Tl.2 SET na PA7** (PB6/PB7 budí piezo, viz `claude/bzucak.md`).
-- **Tl.1 MENU na PB0** (uvolněno po přesunu bzučáku).
+- **Tl.2 SET na PA7** (PB6 = repro, viz `DRBG-01 Reproduktor.md`; PB7 = ~CHRG nabíječe, viz `DRBG-01 Napajeni.md`).
+- **Tl.1 MENU na PB0** (uvolněno po přesunu repro na PB6).
 
 ## Uživatelské rozhraní – 2 tlačítka + menu
 ### Provozní režim
@@ -17,7 +17,7 @@ Tl.2 SET:  PA7 ── tlačítko ── GND   (interní pull-up)
 | Tl.2 SET | jednotka **Sv.h** (µSv/h) → **dAv.** (dávka µSv) → **CPM**; popisek 1 s; pípnutí |
 | Tl.1 MENU | vstup do menu |
 | Saturace | blikající **-OL-**, plný jas, přebije vše (i menu); tlačítka nereagují; zvukový poplach |
-| Tečka 4. číslice | svítí = slabá baterie (< 3,4 V), bliká = nabíjení (USB) |
+| Tečka 4. číslice | svítí = slabá baterie (< 3,4 V), bliká = nabíjení (adaptér na banánkách, signál ~CHRG na PB7) |
 | Hodnota > 9999 | **-HI-** |
 
 ### Menu (Tl.1 = další položka, Tl.2 = změna hodnoty, ihned se projeví)

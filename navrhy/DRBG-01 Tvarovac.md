@@ -42,10 +42,10 @@ Trubice při každém zachyceném kvantu gama na okamžik vede (výboj). Tvarova
 | V1 | STS-5 | GM trubice, upnout do dvou pojistkových držáků (clipů). |
 | R2 | 100k | Katodový odpor: na něm vzniká napěťový pulz. Zároveň drží bázi Q1 v klidu u země. |
 | R3 | 10k | Odpor do báze: omezuje proud do Q1. Malá hodnota = dost proudu i pro slabé pulzy (orientačně). |
-| Q1 | 2N2222A (NPN, TO-92) | Spíná PA0 na GND. Datasheet je v `datasheets/`. Stačí by i BC337 z repro (pin 1 = C, 2 = B, 3 = E jako tady). |
+| Q1 | 2N2222A (NPN, TO-92) | Spíná PA0 na GND. Datasheet ke stažení u výrobce. Stačí by i BC337 z repro (pin 1 = C, 2 = B, 3 = E jako tady). |
 | R4 | 10k | Pull-up na 3,3 V: drží PA0 v H, když Q1 nevede. Proud při sepnutí jen 0,33 mA. |
 
-**Pozor na vývody Q1:** podle datasheetu v projektu je **1 = C, 2 = B, 3 = E**. Jiní výrobci 2N2222A v TO-92 mívají pořadí E-B-C! Před osazením ověřit multimetrem (diodový test: B→E a B→C ukáže ~0,6–0,7 V).
+**Pozor na vývody Q1:** podle použitého datasheetu je **1 = C, 2 = B, 3 = E**. Jiní výrobci 2N2222A v TO-92 mívají pořadí E-B-C! Před osazením ověřit multimetrem (diodový test: B→E a B→C ukáže ~0,6–0,7 V).
 
 ## Trubice STS-5 (orientačně, z webu, ne z originálního datasheetu)
 | Parametr | Hodnota |
