@@ -10,8 +10,8 @@
 #include "hodiny.h"
 #include "stm32f103.h"
 
-/* Střída v promile (‰) pro HLA0–HLA5. Orientační – doladit poslechem a zapsat do návrhu. */
-static const uint16_t STRIDA_PROMILE[6] = { 0, 20, 50, 100, 250, 500 };
+/* Střída v promile (‰) pro HLA0–HLA3 (16. 12. 2026: stačí 3 stupně + vypnuto) */
+static const uint16_t STRIDA_PROMILE[REPRO_HLA_MAX + 1] = { 0, 20, 50, 100 };
 
 static uint8_t hlasitost = 3;                /* výchozí HLA3 (návrh tlačítek) */
 static volatile uint16_t zbyva_ms;           /* kolik ms ještě hraje aktuální tón */
@@ -38,7 +38,7 @@ void repro_init(void)
 
 void repro_hlasitost(uint8_t hla)
 {
-    if (hla > 5) hla = 5;
+    if (hla > REPRO_HLA_MAX) hla = REPRO_HLA_MAX;
     hlasitost = hla;
 }
 
@@ -47,11 +47,11 @@ uint8_t repro_dej_hlasitost(void)
     return hlasitost;
 }
 
-void repro_ton(uint16_t kmitocet_hz, uint16_t delka_ms)
+void repro_ton(uint16_t delka_ms)
 {
-    if (kmitocet_hz < 100 || delka_ms == 0) return;
+    if (delka_ms == 0) return;
 
-    uint32_t perioda = 1000000u / kmitocet_hz;              /* v µs */
+    uint32_t perioda = 1000000u / REPRO_KMITOCET_HZ;        /* v µs */
     uint32_t sepnuto = perioda * STRIDA_PROMILE[hlasitost] / 1000u;
 
     /* Tři zápisy musí proběhnout „naráz“, aby mezi ně nevlezl SysTick a
@@ -65,8 +65,8 @@ void repro_ton(uint16_t kmitocet_hz, uint16_t delka_ms)
 
 void repro_klap(void)
 {
-    /* Orientačně 1–5 ms (návrh repro). 3 kHz × 2 ms = 6 kmitů – zní jako „tik“. */
-    repro_ton(3000, 2);
+    /* Orientačně 1–5 ms (návrh repro). 1 kHz × 2 ms = 2 kmity – zní jako „tik“. */
+    repro_ton(2);
 }
 
 void repro_tik(void)

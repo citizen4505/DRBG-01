@@ -9,11 +9,12 @@
  *
  * Obrazovky (pořadí při mačkání MENU):
  *   Cnt   počítadlo stisků SET – každý stisk musí přičíst PRÁVĚ 1
- *   HLAx  hlasitost 0–5, SET = další úroveň + pípnutí novou hlasitostí
- *   Fx.x  výška tónu 1,0–5,0 kHz, SET = další kmitočet + tón 0,3 s
+ *   HLAx  hlasitost 0–3, SET = další úroveň (bez pípnutí)
  *   JASx  jas displeje 1–3, SET = další jas
  *   CLAP  simulace klapání GM trubice, SET = zapnout/vypnout, displej počítá klapnutí
  *   tESt  SET = znovu spustit test displeje
+ *
+ * Tlačítka nepípají. Všechny tóny mají pevný kmitočet REPRO_KMITOCET_HZ (repro.h).
  *
  * Časování: SysTick každou 1 ms (tlačítka, délka tónů, čas),
  *           TIM3 každých 100 µs (multiplex displeje), TIM4 = PWM pro repro.
@@ -25,24 +26,14 @@
 #include "repro.h"
 #include "tlacitka.h"
 
-/* Pípnutí tlačítek – každé jiným tónem, ať se dají rozeznat po sluchu */
-#define TON_MENU_HZ   2000u
-#define TON_SET_HZ    3000u
-#define PIP_MS        40u
-
 typedef enum {
     OBR_POCITADLO = 0,
     OBR_HLASITOST,
-    OBR_TON,
     OBR_JAS,
     OBR_KLAP,
     OBR_TEST,
     OBR_POCET            /* počet obrazovek – vždy poslední */
 } obrazovka_t;
-
-/* Kmitočty pro obrazovku Fx.x: 1,0 až 5,0 kHz po 0,5 kHz */
-static const uint16_t KMITOCTY[] = { 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000 };
-#define POCET_KMITOCTU  (sizeof(KMITOCTY) / sizeof(KMITOCTY[0]))  /* velikost pole / velikost prvku */
 
 /* ------------------------------------------------------------------ */
 /* SysTick – každou 1 ms                                               */
@@ -130,7 +121,6 @@ int main(void)
 
     uint16_t pocitadlo = 0;
     uint8_t  jas = 2;
-    unsigned int kmitocet_idx = 3;   /* 2,5 kHz */
     int      klap_zapnuto = 0;
     uint16_t klap_pocet = 0;
     uint32_t dalsi_klap = 0;
@@ -143,7 +133,7 @@ int main(void)
         while (!uplynulo(dalsi_krok)) { }
     }
 
-    repro_ton(2000, 150);            /* úvodní pípnutí */
+    repro_ton(150);                  /* úvodní pípnutí */
 
     for (;;) {                       /* nekonečná hlavní smyčka */
         int menu = tlacitka_stisk(TL_MENU);
@@ -151,7 +141,6 @@ int main(void)
 
         /* ---- MENU: přechod na další obrazovku ---- */
         if (menu) {
-            repro_ton(TON_MENU_HZ, PIP_MS);
             test_bezi = 0;
             klap_zapnuto = 0;
             obrazovka = (obrazovka_t) ((obrazovka + 1) % OBR_POCET);
@@ -186,23 +175,15 @@ int main(void)
             switch (obrazovka) {
             case OBR_POCITADLO:
                 pocitadlo = (pocitadlo >= 9999u) ? 0 : pocitadlo + 1u;  /* podmínka ? ano : ne */
-                repro_ton(TON_SET_HZ, PIP_MS);
                 break;               /* break = konec tohoto „case“ */
 
             case OBR_HLASITOST:
-                repro_hlasitost((uint8_t) ((repro_dej_hlasitost() + 1u) % 6u));
-                repro_ton(2500, 200);        /* pípnout už NOVOU hlasitostí */
-                break;
-
-            case OBR_TON:
-                kmitocet_idx = (kmitocet_idx + 1u) % POCET_KMITOCTU;
-                repro_ton(KMITOCTY[kmitocet_idx], 300);
+                repro_hlasitost((uint8_t) ((repro_dej_hlasitost() + 1u) % (REPRO_HLA_MAX + 1u)));  /* 0→1→2→3→0 */
                 break;
 
             case OBR_JAS:
                 jas = (uint8_t) (jas % 3u + 1u);   /* 1 → 2 → 3 → 1 */
                 displej_jas(jas);
-                repro_ton(TON_SET_HZ, PIP_MS);
                 break;
 
             case OBR_KLAP:
@@ -241,13 +222,6 @@ int main(void)
         case OBR_HLASITOST: {
             /* složené závorky = vlastní blok, aby šlo uvnitř „case“ deklarovat proměnnou */
             char t[5] = { 'H', 'L', 'A', (char) ('0' + repro_dej_hlasitost()), '\0' };
-            displej_text(t);
-            break;
-        }
-
-        case OBR_TON: {
-            uint16_t f = KMITOCTY[kmitocet_idx];
-            char t[6] = { 'F', (char) ('0' + f / 1000u), '.', (char) ('0' + (f / 100u) % 10u), '\0', '\0' };
             displej_text(t);
             break;
         }

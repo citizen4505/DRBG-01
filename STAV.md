@@ -17,6 +17,7 @@
 - MENU přesunuto z PB0 na PB5 (14. 12.): použitá deska Blue Pill nemá PB0 vyvedený. PB5 je volný, bez vazby na JTAG.
 - Tlačítka přímo na hlavní desce, spínají na GND, interní pull-up, žádné další součástky.
 - Firmware: C bez HAL (přímo registry), překlad `arm-none-eabi-gcc` + Makefile, nahrání `st-flash`. Multiplex na TIM3 10 kHz, repro PWM na TIM4, SysTick 1 ms pro tlačítka a délky tónů.
+- Repro (16. 12.): pevný kmitočet 1 kHz, hlasitost jen HLA0–HLA3 (střída 0 / 2 / 5 / 10 %), tlačítka nepípají (ani při změně hlasitosti).
 - Napájení: vstup 5–20 V přes modul MP1584 (5 V), TP4056 580 mA, ochrana DW01A + FS8205A, sdílení zátěže přes AO3401A, posuvný vypínač na V_SYS, 3,3 V ze stabilizátoru Blue Pill. PA1 = napětí článku, PB7 = CHRG.
 ## Známé chyby
 - zatím žádné
