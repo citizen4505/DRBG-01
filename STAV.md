@@ -6,7 +6,7 @@
 ## Rozpracováno
 - Budič repro 100 Ω: návrh a schéma hotové (`navrhy/DRBG-01 Reproduktor.md`, `hardware/kicad-reproduktor/`), čeká na ověření na nepájivém poli.
 - Napájení: návrh a schéma hotové (`navrhy/DRBG-01 Napajeni.md`, `hardware/kicad-napajeni/`), čeká na ověření na nepájivém poli.
-- Tvarovač pulzů z STS-5: návrh a schéma hotové (`navrhy/DRBG-01 Tvarovac.md`, `hardware/kicad-tvarovac/`), čeká na ověření na nepájivém poli (bez trubice, VN zdroj zatím nenavržen).
+- Tvarovač pulzů z trubice: návrh a schéma hotové (`navrhy/DRBG-01 Tvarovac.md`, `hardware/kicad-tvarovac/`), čeká na ověření na nepájivém poli.
 - Firmware pro test periferií (displej, repro, tlačítka): napsaný v `firmware/` (C bez HAL, Makefile), čeká na nahrání a ověření na nepájivém poli. Postup testu: `firmware/README.md`.
 ## Rozhodnutí
 - Deska displeje: displej uprostřed, jen jeden konektor J1 1×12 dole, 4× M3 v rozích.
@@ -18,6 +18,7 @@
 - Tlačítka přímo na hlavní desce, spínají na GND, interní pull-up, žádné další součástky.
 - Firmware: C bez HAL (přímo registry), překlad `arm-none-eabi-gcc` + Makefile, nahrání `st-flash`. Multiplex na TIM3 10 kHz, repro PWM na TIM4, SysTick 1 ms pro tlačítka a délky tónů.
 - Napájení: vstup 5–20 V přes modul MP1584 (5 V), TP4056 580 mA, ochrana DW01A + FS8205A, sdílení zátěže přes AO3401A, posuvný vypínač na V_SYS, 3,3 V ze stabilizátoru Blue Pill. PA1 = napětí článku, PB7 = CHRG.
+- Tvarovač: pulz z katody STS-5 (R1–R5 5× 1M 0,25 W anodový, R6 100k katodový) → R7 10k → 2N2222A, pull-up R8 10k na 3,3 V → PA0. Klid H, pulz L (sestupná hrana), trvale L = saturace.
 ## Známé chyby
 - zatím žádné
 ## Další krok
