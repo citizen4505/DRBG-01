@@ -9,7 +9,7 @@
 - Testovací firmware periferií (`firmware/`, postup v `firmware/README.md`) nahrán a odzkoušen (16. 12.).
 ## Rozpracováno
 - Napájení: návrh a schéma hotové (`navrhy/DRBG-01 Napajeni.md`, `hardware/kicad-napajeni/`), čeká na ověření na nepájivém poli.
-- Tvarovač pulzů z STS-5: návrh a schéma hotové (`navrhy/DRBG-01 Tvarovac.md`, `hardware/kicad-tvarovac/`), vstup PA0 ověřen (16. 12.), zbývá ověření s trubicí (VN zdroj zatím nenavržen).
+- Tvarovač pulzů z STS-5: návrh a schéma hotové (`navrhy/DRBG-01 Tvarovac.md`, `hardware/kicad-tvarovac/`), vstup PA0 ověřen (16. 12.), zbývá ověření s trubicí (potřebuje VN zdroj, `navrhy/DRBG-01 Zdroj VN.md`).
 ## Rozhodnutí
 - Deska displeje: displej uprostřed, jen jeden konektor J1 1×12 dole, 4× M3 v rozích.
 - Na desce displeje nejsou odpory: 8× 100 Ω, BC327 a kondenzátory jsou na hlavní desce.
@@ -21,6 +21,7 @@
 - Firmware: C bez HAL (přímo registry), překlad `arm-none-eabi-gcc` + Makefile, nahrání `st-flash`. Multiplex na TIM3 10 kHz, repro PWM na TIM4, SysTick 1 ms pro tlačítka a délky tónů.
 - Repro (16. 12.): pevný kmitočet 1 kHz, hlasitost jen HLA0–HLA3 (střída 0 / 2 / 5 / 10 %), tlačítka nepípají (ani při změně hlasitosti).
 - Napájení: vstup 5–20 V přes modul MP1584 (5 V), TP4056 580 mA, ochrana DW01A + FS8205A, sdílení zátěže přes AO3401A, posuvný vypínač na V_SYS, 3,3 V ze stabilizátoru Blue Pill. PA1 = napětí článku, PB7 = CHRG.
+- Tvarovač: pulz z katody STS-5 (R1–R5 5× 1M 0,25 W anodový, R6 100k katodový) → R7 10k → 2N2222A, pull-up R8 10k na 3,3 V → PA0. Klid H, pulz L (sestupná hrana), trvale L = saturace.
 ## Známé chyby
 - zatím žádné
 ## Další krok
