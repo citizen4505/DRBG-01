@@ -11,7 +11,7 @@ Aktuální verze: **test periferií** (displej, reproduktor, tlačítka). Měře
 |---|---|
 | `src/main.c` | testovací program: test displeje po zapnutí, testovací obrazovky |
 | `src/displej.c/.h` | multiplex 4× 7 segmentů (TIM3, 10 kHz), znaky, čísla, jas |
-| `src/repro.c/.h` | tóny a klapání na PB6 (TIM4_CH1, PWM), hlasitost HLA0–HLA5 |
+| `src/repro.c/.h` | tóny a klapání na PB6 (TIM4_CH1, PWM), hlasitost HLA0–HLA3, pevně 1 kHz |
 | `src/tlacitka.c/.h` | MENU (PB5), SET (PA7), ošetření zákmitů 20 ms |
 | `src/hodiny.c/.h` | takt 72 MHz z krystalu 8 MHz, SysTick 1 ms |
 | `src/startup.c` | tabulka vektorů, příprava RAM před `main()` |
@@ -45,7 +45,7 @@ Pokud `st-flash` čip nenajde: drž RESET, spusť `make flash` a RESET pusť hne
 ## Postup testu
 
 **Po zapnutí:**
-1. Pípnutí 2 kHz → repro a budič žijí.
+1. Pípnutí 1 kHz → repro a budič žijí.
 2. Test displeje (cca 15 s):
    - `8.8.8.8.` (všechno svítí),
    - segmenty **A, B, C, D, E, F, G, DP** postupně, na všech číslicích najednou.
@@ -56,20 +56,17 @@ Pokud `st-flash` čip nenajde: drž RESET, spusť `make flash` a RESET pusť hne
    - `0000` až `9999`, pak `donE`.
 3. Na displeji zůstane `tESt`.
 
-**Obrazovky** (MENU = další obrazovka s pípnutím 2 kHz, SET = akce):
+**Obrazovky** (MENU = další obrazovka, SET = akce; tlačítka nepípají):
 
 | Displej | SET dělá | Co ověřit |
 |---|---|---|
-| `Cnt` → číslo | +1 a pípnutí 3 kHz | **Každý stisk musí přičíst přesně 1.** Když přičte víc, zákmity nejsou ošetřené (zvětšit `ZAKMIT_MS` v `tlacitka.c`). |
-| `HLA0`–`HLA5` | další hlasitost + pípnutí | Hlasitost roste, HLA0 je ticho. Zapsat, které úrovně dávají smysl (návrh repro, bod 3 ověření). |
-| `F1.0`–`F5.0` | další kmitočet (kHz) + tón 0,3 s | Najít kmitočet, kde repro hraje nejhlasitěji. |
+| `Cnt` → číslo | +1 | **Každý stisk musí přičíst přesně 1.** Když přičte víc, zákmity nejsou ošetřené (zvětšit `ZAKMIT_MS` v `tlacitka.c`). |
+| `HLA0`–`HLA3` | další hlasitost (bez pípnutí) | Hlasitost ověřit na obrazovce CLAP: HLA0 je ticho, HLA1–HLA3 postupně hlasitější. |
 | `JAS1`–`JAS3` | další jas | Jas se mění, nikde nesvítí „duchové“. Tady změřit odběr displeje. |
 | `CLAP` → `CL--` | zapne/vypne klapání | Náhodné klapání ~4–5/s jako od GM trubice, displej počítá klapnutí. |
 | `tESt` | znovu test displeje | |
 
-Rozdílné tóny MENU (2 kHz) a SET (3 kHz) zároveň ukážou, které tlačítko program zaregistroval.
-
 **Chybové hlášení:** `Err1` po zapnutí = krystal 8 MHz nenaběhl. Program pak běží na záložním
 interním oscilátoru (64 MHz, méně přesném) a jinak funguje normálně.
 
-Výchozí hodnoty po zapnutí: HLA3, JAS2, 2,5 kHz.
+Výchozí hodnoty po zapnutí: HLA3, JAS2. Kmitočet tónů je pevně 1 kHz (`REPRO_KMITOCET_HZ` v `repro.h`).

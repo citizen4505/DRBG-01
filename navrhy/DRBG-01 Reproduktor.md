@@ -36,8 +36,8 @@ C1, C2 a D1 umístit co nejblíž Q1 a liště LS1.
 
 ## Řízení z MCU (princip pro pozdější program)
 - **PB6 = TIM4_CH1** → časovač umí PWM hardwarově, procesor se o tón nestará.
-- **Kmitočet PWM = výška tónu** (orientačně 2–4 kHz, vyzkoušet, kde repro hraje nejhlasitěji).
-- **Střída PWM = hlasitost** (HLA0–HLA5): HLA0 = 0 % (ticho) … HLA5 = 50 % (max.). Konkrétní kroky doladit poslechem, závislost není lineární.
+- **Kmitočet PWM = výška tónu**: pevně **1 kHz** (vybráno poslechem 16. 12. 2026).
+- **Střída PWM = hlasitost** (HLA0–HLA3): HLA0 = 0 % (ticho), HLA1 = 2 %, HLA2 = 5 %, HLA3 = 10 %. Tři stupně stačí (16. 12. 2026).
 - **Klapnutí** = krátký pulz tónu (orientačně 1–5 ms) při každém impulzu z trubice.
 - **Poplach saturace** = trvalý přerušovaný tón na plnou hlasitost.
 - Program musí PB6 po každém zvuku nechat v **L**. Trvalé H by pustilo stejnosměrný proud cívkou → repro se zbytečně hřeje a vybíjí baterii.
@@ -61,4 +61,4 @@ C1, C2 a D1 umístit co nejblíž Q1 a liště LS1.
 ## Ověření na nepájivém poli
 1. Zapojit bez MCU, místo PB6 dát drátek na 3,3 V → repro jednou cvakne (stejnosměrný proud, jen na okamžik).
 2. Změřit proud repro (ampérmetr do série) → má vyjít cca 30–50 mA podle V_SYS.
-3. Připojit MCU, zkusit PWM 2–4 kHz a střídy 5–50 % → zapsat sem, které střídy odpovídají HLA1–HLA5.
+3. Připojit MCU, ověřit tón 1 kHz a hlasitosti HLA1–HLA3 (střídy 2 / 5 / 10 %).

@@ -14,7 +14,7 @@ Tl.2 SET:  PA7 ── tlačítko ── GND   (interní pull-up)
 ### Provozní režim
 | Akce | Výsledek |
 |---|---|
-| Tl.2 SET | jednotka **Sv.h** (µSv/h) → **dAv.** (dávka µSv) → **CPM**; popisek 1 s; pípnutí |
+| Tl.2 SET | jednotka **Sv.h** (µSv/h) → **dAv.** (dávka µSv) → **CPM**; popisek 1 s |
 | Tl.1 MENU | vstup do menu |
 | Saturace | blikající **-OL-**, plný jas, přebije vše (i menu); tlačítka nereagují; zvukový poplach |
 | Tečka 4. číslice | svítí = slabá baterie (< 3,4 V), bliká = nabíjení (adaptér na banánkách, signál ~CHRG na PB7) |
@@ -23,13 +23,13 @@ Tl.2 SET:  PA7 ── tlačítko ── GND   (interní pull-up)
 ### Menu (Tl.1 = další položka, Tl.2 = změna hodnoty, ihned se projeví)
 | Položka | Displej | Hodnoty (Tl.2 dokola) |
 |---|---|---|
-| Hlasitost | **HLA0–HLA5** | 0 (vypnuto) → 1 → … → 5 (max) → 0 |
+| Hlasitost | **HLA0–HLA3** | 0 (vypnuto) → 1 → 2 → 3 (max) → 0 |
 | Jas | **JAS1–JAS3** | 1 → 2 → 3 → 1 (= jas displeje 1/10, 4/10, 10/10) |
 | Jednotka | **Sv.h / dAv. / CPM** | µSv/h → µSv → CPM → µSv/h |
 | (další Tl.1) | | zpět do provozu |
 
 - Bez stisku **10 s** → automaticky zpět do provozu.
-- Pípnutí se ozve až po změně → v položce hlasitosti je slyšet nová úroveň.
+- Tlačítka nepípají, ani při změně hlasitosti (16. 12. 2026).
 - Poplach saturace hraje vždy naplno, i při hlasitosti 0.
 - Výchozí po zapnutí: hlasitost 3, jas 2, µSv/h. Ukládání nastavení do flash zatím není (spolu s ukládáním dávky).
 
