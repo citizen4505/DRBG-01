@@ -14,7 +14,4 @@ a mikrokontrolérem **STM32F103C8T6** (Blue Pill).
 | `STAV.md` | Aktuální stav projektu, rozhodnutí, další krok |
 | `navrhy/` | Popisy návrhů jednotlivých bloků (Markdown) + blokové schéma |
 | `hardware/` | Schémata a masky DPS v KiCadu 7, každý blok ve vlastní složce |
-| `firmware/` | Program pro STM32 v jazyce C (zatím prázdné) |
-
-Katalogové listy součástek (datasheety) nejsou součástí repozitáře, protože jde o cizí
-dokumenty. Najdeš je na stránkách výrobců podle označení součástky.
+| `firmware/` | Program pro STM32 v jazyce C |
