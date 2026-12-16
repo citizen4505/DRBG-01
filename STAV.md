@@ -2,12 +2,14 @@
 ## Hotovo
 - Návrh DPS displeje (50 × 30 mm, jednostranná): schéma a maska k leptání v `hardware/kicad-displej/`.
 - DPS displeje vyrobena a ověřena (12.12., bez chyb).
-- Tlačítka MENU (PB5) a SET (PA7): schéma v `hardware/kicad-tlacitka/` (PDF schématu ještě s PB0, přeexportovat).
+- Displej + multiplex ověřen na nepájivém poli s testovacím firmwarem (16. 12.): test segmentů a číslic prošel, jas JAS1–JAS3 OK.
+- Budič repro 100 Ω ověřen na nepájivém poli (16. 12.): tón 1 kHz, hlasitost HLA0–HLA3. Návrh a schéma: `navrhy/DRBG-01 Reproduktor.md`, `hardware/kicad-reproduktor/`.
+- Tlačítka MENU (PB5) a SET (PA7) ověřena na nepájivém poli (16. 12.). Schéma v `hardware/kicad-tlacitka/` (PDF schématu ještě s PB0, přeexportovat).
+- Vstup impulzů z tvarovače na PA0 ověřen (16. 12.).
+- Testovací firmware periferií (`firmware/`, postup v `firmware/README.md`) nahrán a odzkoušen (16. 12.).
 ## Rozpracováno
-- Budič repro 100 Ω: návrh a schéma hotové (`navrhy/DRBG-01 Reproduktor.md`, `hardware/kicad-reproduktor/`), čeká na ověření na nepájivém poli.
 - Napájení: návrh a schéma hotové (`navrhy/DRBG-01 Napajeni.md`, `hardware/kicad-napajeni/`), čeká na ověření na nepájivém poli.
-- Tvarovač pulzů z STS-5: návrh a schéma hotové (`navrhy/DRBG-01 Tvarovac.md`, `hardware/kicad-tvarovac/`), čeká na ověření na nepájivém poli (bez trubice, VN zdroj zatím nenavržen).
-- Firmware pro test periferií (displej, repro, tlačítka): napsaný v `firmware/` (C bez HAL, Makefile), čeká na nahrání a ověření na nepájivém poli. Postup testu: `firmware/README.md`.
+- Tvarovač pulzů z STS-5: návrh a schéma hotové (`navrhy/DRBG-01 Tvarovac.md`, `hardware/kicad-tvarovac/`), vstup PA0 ověřen (16. 12.), zbývá ověření s trubicí (VN zdroj zatím nenavržen).
 ## Rozhodnutí
 - Deska displeje: displej uprostřed, jen jeden konektor J1 1×12 dole, 4× M3 v rozích.
 - Na desce displeje nejsou odpory: 8× 100 Ω, BC327 a kondenzátory jsou na hlavní desce.
@@ -22,7 +24,8 @@
 ## Známé chyby
 - zatím žádné
 ## Další krok
-- Osazení projektu na nepájivé pole
+- Ověřit napájení na nepájivém poli.
+- Přeexportovat PDF schématu tlačítek (MENU na PB5).
 ## Nápady
 - Využití fotorezistoru pro snímání okolní intenzity osvětlení a na základě měření této veličiny, upravovat jas displeje v reálném čase [ZAMÍTNUTO]
 - Pro zdroj 400V použít feritové jádro malého flyback transformátoru, kde primár bude mít 2 x 15 závitů vodičem 0.3mm a sekundár cca. 1000 až 1200 závitů.
